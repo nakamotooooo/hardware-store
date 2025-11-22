@@ -3,6 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+export async function generateStaticParams() {
+    return products.map((product) => ({
+        id: product.id,
+    }));
+}
+
 export default async function ProductPage({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;
     const product = products.find((p) => p.id === id);
